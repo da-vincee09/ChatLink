@@ -1,0 +1,53 @@
+<!-- 
+==========================================================
+  ChatLink — User Sign-Up Page
+  Version: 10-31-2025
+  Description:
+    This page allows new users to create an account for ChatLink.
+    It connects to Supabase for authentication and stores user profile data.
+==========================================================
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic page setup -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatLink — Sign Up</title>
+    
+    <!-- Styles & Fonts -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+
+  <body class="login-body">
+    <!-- Signup form container -->
+    <div class="login-container">
+      <div class="login-card">
+        <h1 class="app-title">ChatLink</h1>
+        <p class="subtitle">Create your account to chat in real-time.</p>
+
+        <!-- Signup form -->
+        <form id="signupForm">
+          <input type="text" id="name" placeholder="Display Name" required />
+          <input type="email" id="email" placeholder="Email" required />
+          <input type="password" id="password" placeholder="Password" required />
+          <button type="submit">Sign Up</button>
+        </form>
+
+        <!-- Login link -->
+        <p class="footer-text">
+          Already have an account? <a href="index.html">Sign in</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Popup for feedback messages -->
+    <div id="popupAuth" class="popupAuth"></div>
+
+    <!-- Signup script -->
+    <script type="module" src="js/auth.js"></script>
+  </body>
+</html>

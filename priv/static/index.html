@@ -1,0 +1,52 @@
+<!-- 
+==========================================================
+  ChatLink — User Login Page
+  Version: 10-31-2025
+  Description:
+    This page allows users to sign in to their ChatLink account.
+    It uses Supabase authentication and redirects to the chat interface on success.
+==========================================================
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic page setup -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatLink — Login</title>
+    
+    <!-- Styles & Fonts -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+
+  <body class="login-body">
+    <!-- Login form container -->
+    <div class="login-container">
+      <div class="login-card">
+        <h1 class="app-title">ChatLink</h1>
+        <p class="subtitle">Sign in or create an account.</p>
+
+        <!-- Login form -->
+        <form id="loginForm">
+          <input type="email" id="email" placeholder="Email" required />
+          <input type="password" id="password" placeholder="Password" required />
+          <button type="submit">Sign In</button>
+        </form>
+
+        <!-- Signup link -->
+        <p class="footer-text">
+          Don’t have an account? <a href="signup.html">Sign up</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Popup for feedback messages -->
+    <div id="popupAuth" class="popupAuth"></div>
+
+    <!-- Login script -->
+    <script type="module" src="js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,373 @@
+/* 
+==========================================================
+  ChatLink — Core UI Stylesheet
+  Version: 10-31-2025
+
+  Description:
+    This stylesheet defines the visual design and layout for the ChatLink
+    web application, including login/signup pages and the real-time chat
+    interface. It ensures a consistent, responsive, and modern user
+    experience across all devices.
+
+  Features:
+    • Responsive flexbox layout for chat and auth pages
+    • Smooth animations and clean UI with subtle shadows
+    • Accessible color palette and font styling
+    • Consistent design for desktop and mobile screens
+==========================================================
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --bg-light: #f0f2f5;
+  --bg-card: #ffffff;
+  --text-dark: #1a1a1a;
+  --accent: #1877f2;
+  --accent-hover: #165ec9;
+  --border: #dddfe2;
+  --radius: 18px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+body.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body.chat-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===========================
+   AUTH PAGES (Login / Signup)
+   =========================== */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--bg-card);
+  padding: 2.5rem 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.app-title {
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-card input {
+  background: #fafbff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.15);
+}
+
+.login-card button {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-card button:hover {
+  background: var(--accent-hover);
+}
+
+.footer-text {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.footer-text a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-text a:hover {
+  text-decoration: underline;
+}
+
+.popupAuth {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--bg-card);
+  color: var(--text-dark);
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 1000;
+}
+
+.popupAuth.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================
+          CHAT PAGE
+   =========================== */
+.chat-container {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 600px;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* HEADER */
+.chat-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.chat-header button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.chat-header button:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.chat-box {
+  flex: 1;
+  background: var(--bg-light);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+  background: #c5c8d4;
+  border-radius: 6px;
+}
+
+#messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;           
+}
+
+#messages li {
+  list-style: none; 
+}
+
+#messages li.date-separator {
+  max-width: none;       
+  padding: 0;            
+  border-radius: 0;      
+  background: none;      
+  align-self: center;    
+  text-align: center;    
+  font-size: 0.75rem;    
+  color: #888;
+}
+
+.date-separator {
+  display: block;          
+  text-align: center;      
+  font-size: 0.75rem;
+  color: #888;
+  margin: 1rem 0;
+  font-weight: 500;
+  list-style: none;
+  width: 100%;             
+  align-self: unset;      
+}
+
+.date-separator::before,
+.date-separator::after {
+  content: "";
+  display: inline-block;
+  width: 30%;
+  height: 1px;
+  background: #ccc;
+  margin: 0 0.5em;
+  vertical-align: middle;
+}
+
+#messages li {
+  max-width: 70%;
+  padding: 0.8rem 1rem 1.8rem 1rem; 
+  border-radius: var(--radius);
+  line-height: 1.4;
+  background: #e4e6eb;
+  align-self: flex-start;
+  position: relative; 
+  word-wrap: break-word;
+}
+
+#messages li.me {
+  background: var(--accent);
+  color: #fff;
+  align-self: flex-end;
+  padding: 0.8rem 1rem 1.8rem 1rem; 
+}
+
+#messages li .time {
+  font-size: 0.65rem;
+  color: #666;
+  position: absolute; 
+  bottom: 4px;        
+  right: 10px;
+}
+
+#sendForm {
+  display: flex;               
+  align-items: center;         
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #f0f2f5;
+  border-top: 1px solid var(--border);
+}
+
+#sendForm input {
+  flex: 1;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+#sendForm button {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 24px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+#sendForm button:hover {
+  background: var(--accent-hover);
+}
+
+/* ===========================
+          ANIMATIONS
+   =========================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+        RESPONSIVE LAYOUTS
+   =========================== */
+@media (max-width: 480px) {
+  .chat-container {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .chat-header {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  #sendForm input {
+    height: 40px;
+    padding: 0 12px;
+  }
+
+  #sendForm button {
+    height: 40px;
+    padding: 0 12px;
+  }
+
+  .login-card { padding: 2rem 1rem; }
+}
