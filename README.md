@@ -1,130 +1,148 @@
-```markdown
-# ChatLink
+# 💬 ChatLink
 
-**ChatLink** is a real-time messaging web application built with **Elixir**, **Supabase**, and **Vanilla JavaScript**.  
-It provides instant, secure communication with a lightweight architecture powered by Elixir’s concurrency and reliability.
-
-## Overview
-
-ChatLink enables users to:
-- Log in securely via Supabase authentication  
-- Send and receive messages instantly using WebSockets  
-- Experience seamless message persistence and live updates  
-
-The system is designed for scalability, reliability, and simplicity — ideal for demonstrating real-time app design using Elixir’s OTP and PubSub.
-
-## Tech Stack
-
-**Backend:** Elixir (Plug, Cowboy, GenServer, OTP, Registry)  
-**Database & Auth:** Supabase  
-**Frontend:** HTML, CSS, and Vanilla JavaScript  
-
-## Architecture
-
-[ Browser ] ⇄ [ Elixir Backend ] ⇄ [ Supabase ]
-↑              ↓
-(REST / WebSocket)
-
-
-**Flow:**
-1. User logs in through Supabase → receives JWT token  
-2. Backend verifies the token via `ChatLink.Auth`  
-3. WebSocket connects via `ChatLink.ChatSocket`  
-4. Messages are handled by `ChatLink.ChatServer`  
-5. Broadcast to all clients using `ChatLink.PubSub`  
-6. Frontend updates live without page reload  
+**ChatLink** is a real-time messaging web application built with **Elixir**, **Supabase**, and **Vanilla JavaScript**. It demonstrates secure authentication, real-time communication, and scalable backend architecture using Elixir's OTP framework and WebSockets.
 
 ---
 
-## Features
+## 📖 Overview
 
-- Secure user authentication (JWT)
-- Real-time chat updates via WebSocket
-- Persistent message storage in Supabase
-- Auto-reconnect and live sync
-- OTP supervision for crash recovery
-- Responsive and mobile-friendly UI
+ChatLink enables users to communicate instantly through a lightweight and responsive messaging platform. The application combines Elixir's concurrency model with Supabase's authentication and database services to provide a fast, reliable, and secure chat experience.
 
-## Installation
+---
 
-### 1. Prerequisites
-- [Elixir](https://elixir-lang.org/install.html)
-- [Supabase](https://supabase.com/) project with API keys
+## ✨ Features
 
-### 2. Environment Variables
-Create a `.env` file in your project root:
-```bash
+* 🔐 Secure user authentication with Supabase JWT
+* 💬 Real-time messaging using WebSockets
+* ⚡ Instant message broadcasting
+* 💾 Persistent message storage with Supabase
+* 🔄 Automatic reconnection and live synchronization
+* 🛡️ Fault-tolerant backend powered by Elixir OTP
+* 📱 Responsive and mobile-friendly interface
+
+---
+
+## 🛠️ Tech Stack
+
+### Backend
+
+* 🟣 Elixir
+* ⚙️ OTP
+* 🔄 GenServer
+* 🌐 Plug
+* 🚀 Cowboy
+* 📡 Registry
+
+### Frontend
+
+* 🌐 HTML5
+* 🎨 CSS3
+* ⚡ Vanilla JavaScript
+
+### Database & Authentication
+
+* 🟢 Supabase
+
+---
+
+## 🏗️ System Architecture
+
+```text
+Browser
+   │
+   │ HTTP / WebSocket
+   ▼
+Elixir Backend
+   │
+   ▼
+Supabase
+```
+
+### Request Flow
+
+1. 🔑 User signs in through Supabase Authentication.
+2. 🛡️ A JWT access token is generated and verified by `ChatLink.Auth`.
+3. 🌐 The client establishes a WebSocket connection using `ChatLink.ChatSocket`.
+4. 💬 Messages are processed by `ChatLink.ChatServer`.
+5. 📡 Messages are broadcast to connected clients through `ChatLink.PubSub`.
+6. ⚡ The frontend updates instantly without requiring a page refresh.
+
+---
+
+## 📂 Project Structure
+
+```text
+ChatLink/
+│
+├── lib/                 # Elixir application source
+├── priv/                # Static assets and configuration
+├── assets/              # Frontend files
+├── config/              # Application configuration
+├── mix.exs              # Project dependencies
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+* 🟣 Elixir
+* 🟟 Erlang/OTP
+* 🟢 A Supabase project
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in the project root and configure your Supabase credentials.
+
+```env
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_SERVICE_KEY=your-service-key
 PORT=4000
-````
+```
 
-### 3. Install Dependencies
+---
+
+## ▶️ Running the Application
+
+Install the project dependencies:
 
 ```bash
 mix deps.get
 ```
 
-### 4. Run the App
+Start the development server:
 
 ```bash
 mix run --no-halt
 ```
 
-Visit: [http://localhost:4000](http://localhost:4000)
+Open your browser and navigate to:
 
-## Frontend
+```text
+http://localhost:4000
+```
 
-Frontend files are served from `priv/static/`.
+---
 
-Includes:
+## 🎯 Project Goals
 
-* `index.html` — main chat interface
-* `style.css` — responsive styling with CSS variables
-* `app.js` — handles auth, WebSocket, and message rendering
+This project demonstrates:
 
-## Security
+* 💬 Real-time messaging systems
+* ⚡ WebSocket communication
+* 🔐 JWT authentication
+* 🛡️ Fault-tolerant backend development with Elixir OTP
+* 🌐 Full-stack web application architecture
+* 🗄️ Database integration using Supabase
 
-* JWT tokens verified on the backend
-* Escaped message content to prevent XSS
-* OTP supervision tree restarts crashed processes
-* Logged and isolated error handling
+---
 
-## Key Modules
+## 📄 License
 
-| Module                 | Function                             |
-| ---------------------- | ------------------------------------ |
-| `ChatLink.Application` | Entry point, starts supervision tree |
-| `ChatLink.ChatServer`  | Handles messages and broadcasts      |
-| `ChatLink.Auth`        | Verifies Supabase JWT tokens         |
-| `ChatLink.ChatSocket`  | Manages WebSocket connections        |
-| `ChatLink.PubSub`      | Handles message broadcasting         |
-| `ChatLink.Router`      | Routes HTTP and WebSocket requests   |
-| `ChatLink.Config`      | Loads environment variables          |
-
-
-## Future Enhancements
-
-* User presence tracking
-* Group & private chat rooms
-* Emoji & media support
-* File sharing
-* Push notifications
-
-## 👥 Team
-
-| Name                     | Role                       |
-| ------------------------ | -------------------------- |
-| **Eric Jerwin Asuncion** | Backend & Architecture     |
-| **Sean Martin Galleto**  | Frontend & UI              |
-| **Rodini Vince Rosario** | Integration & Design       |
-| **Jhay-ahr Tindoc**      | Authentication & WebSocket |
-
-
-## License
-
-MIT License © 2025 ChatLink Team
-
-**ChatLink** — Lightweight. Scalable. Real-time.
-
-
+This project was developed for educational purposes to demonstrate real-time web application development using **Elixir**, **Supabase**, and **Vanilla JavaScript**.
